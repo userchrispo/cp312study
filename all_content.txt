@@ -1,0 +1,2363 @@
+
+============================================================
+WEEK 1: AsymptoticAnalysis-1 (2).pdf
+============================================================
+
+Analyzing Algorithms
+Asymptotic Analysis
+Reading
+●
+CLR (VERSION 3), Chapter 2, sections 2.1, 2.2, corresponding exercises
+●
+CLR (VERSION 3), Chapter 3, all sections, corresponding exercises
+●
+CLR, version 3:
+○
+https://www.cs.mun.ca/~harold/Courses/Old/CS3600.W23/Files/text.pdf
+●
+https://bohr.wlu.ca/cp164/notes/L08.php#Topics
+Analyzing Algorithms
+●
+Algorithm Analysis is the study of efficiency of an algorithm
+○
+To measure efficiency we can measure how much resources an algorithm uses
+●
+Every software program uses resources
+○
+Time (CPU time or number of instructions)
+○
+Space (Memory (RAM) )
+○
+Others: Disk access, network bandwidth, etc.
+●
+Time is a good measure.
+Analyzing Algorithms
+●
+Analyzing algorithms
+○
+determining the runtime of the algorithms.
+●
+How to measure runtime of an algorithm?
+○
+Running the program? No
+●
+We are looking for a way to measure the runtime of algorithm without 
+implementing it.
+●
+Time of execution of an algorithm may vary across different processor
+●
+We want it to be independent of the underlying machine
+●
+Time Complexity
+Analyzing Algorithms: Model of Computation
+●
+Model of computation 
+○
+Specify the operations used in an algorithm
+○
+Specify how much the operations cost ( in terms of time)
+●
+The model reflects reality
+●
+The goal is to find an approximation of the actual runtime
+Program
+Programming 
+language 
+Computer
+Algorithm
+Model of 
+Computation
+Pseudocode
+Model of Computation: RAM (Random Access Machine)
+●
+Modeled by a big array
+●
+CPU can access memory word i in constant time
+○
+Random Acces
+●
+How do we compute with RAM model of computation?
+○
+Loading a constant number of words from memory takes constants 
+time
+○
+Computation on constant number of registers takes constant time
+○
+Storing into memory is done in constant time
+○
+There are constant number of registers in this model
+Model of Computation
+●
+A simple computer with a CPU and memory
+●
+Specifies the operations and time of each operations used in an algorithm
+○
+The algorithm is executed sequentially, one instruction at a time. No concurrent execution
+○
+Each “simple” operation on words takes constant time
+■
+memory access – Read/write a word 
+■
+Adding/multiplying/subtracting/division of two words (registers)
+■
+=, if, comparison, assignment call, array indexing
+○
+Note: Loops and subroutine calls are not simple operations. They depend upon the size of the 
+data and the contents of a subroutine. “Sort” is not a single step operation.
+●
+Runtime: Number of constant-time operations on an input of size n
+●
+Space: Number of memory cells used on an input of size n
+Model of Computation: 
+●
+The size of a word, w, is limited
+○
+w >= lg n 
+■
+w: the number of bits required to store the input size
+■
+n : number of words in the input (input size)
+○
+Is w large enough to hold any integer? 
+■
+No, the large numbers are stored in array of words But, it 
+is large enough to hold an address of a data structure If 
+the data structure fits into RAM 
+■
+If the input is an array of n words, a word is large enough 
+to store an array index.
+Model of Computation: size of a word
+Analyzing Algorithms: Time complexity
+●
+Factors affecting the runtime of an algorithm
+○
+Number of operations of algorithm
+○
+input size
+●
+T(n): Time Complexity: 
+○
+the number of ( constant time ) operations performed on an input of size n
+○
+If there is more than one input, the functions may have more than one argument.; 
+e.g.,T(n, m)
+●
+What is a steps?
+●
+How long each step takes?
+●
+How to specify size of the 
+input?
+Time complexity of an Insertion Sort
+●
+Problem: Sorting
+●
+Algorithm: Insertion sort
+●
+find the worst-case time complexity of insertion sort
+Time Complexity of Insertion sort
+●
+c_i is the cost of operation for line number i
+●
+t_j : number of times the while loop test in line 5 is executed for that value of j.
+●
+Note: When a for or while loop exits in the usual way (without a break), the test 
+is executed one time more than the loop body. 
+Time Complexity of Insertion sort
+Analyzing Algorithms: types of analysis
+●
+Time complexity, T(n), is a function of input size
+●
+For a given size n, there are various inputs
+●
+How do we combine runtime to one number?
+○
+Worst Case Time Complexity: max # steps algorithm takes on any input of size n
+○
+Average Case Complexity: avg # steps algorithm takes on inputs of size n
+○
+Best Case Complexity: min # steps algorithm takes on any input of size n
+●
+Usually, we seek the worst case runtime. T(n) mean the worst case time 
+unless otherwise specified
+○
+it provides an upper bound on the runtime, and everybody likes a 
+guarantee
+○
+average-case analysis is more difficult: needs assumption of statistical 
+distribution of data (uniform)?
+Time complexity of Insertion Sort: Best case
+●
+Let
+●
+Bests case: The array is sorted
+○
+We don’t enter the while loop and tj=1
+○
+T(n) = C * ( 5n – 4 )
+Time complexity of Insertion Sort: Worst case
+●
+Worst case: Input is reversely sorted 
+●
+the loop continues for the entire sorted array and tj=j
+Growth rate
+Analyzing Algorithms: growth rate
+T1(n) = n2
+T2(n) = 1000n
+Constants do not matter for 
+large values of n
+Analyzing Algorithms: growth rate
+●
+The highest order in a polynomial is important
+Analyzing Algorithms: growth rate
+●
+The highest order in a polynomial is important
+Insertion sort Analysis
+Insertion sort Analysis
+
+============================================================
+WEEK 1: Course-Overview-CP312-Winter2026.pdf
+============================================================
+
+CP 312
+Algorithm Design and Analysis
+Sections C and D
+Instructor: Masoomeh Rudafshani
+Course and Information
+Instructor: 
+Masoomeh Rudafshani
+Email:   mrudafshani@wlu.ca
+Class Schedule and location
+Section C: 
+MWF 9:30 a.m. - 10:20 a.m. 
+Location: Arts Building: 1E1 
+Section D: 
+MWF 8:30 a.m. - 9:20 a.m. 
+Location: Peters Building Room: P110A/110B
+Pre-requisites
+CP264: Arrays, linked list, stack, queue, BST, hashing.
+How to get in touch with the instructor?
+●
+Office hours
+○
+Monday, Wednesday 11:00-12:00 or online
+○
+No need for prior appointment if meeting during the office hour
+●
+Other times arranged by by email
+○
+Preferred way to meet is one-on-one
+Course information
+●Course page on MyLS
+●
+Syllabus, calendar, policies, slides, assignments…
+●
+Tests dates
+●Lectures are in-person
+●
+Lecture Slides are posted
+●Keep up with the lectures: Material builds over time…
+●Email to instructor: use CP312 along with your section in your subject
+Course tools and learning materials
+●
+Textbook: 
+○
+[CLRS] Cormen, Leiserson, Rivest, and Stein, Introduction to 
+Algorithms (fourth ed.)
+○
+[Levitin] Anany Levitin, Introduction to the Design and 
+Analysis of Algorithms
+○
+[DPV] Dasgupta, Papadimitriou, Vazirani, Algorithms
+▪
+Very concise.
+●
+Lecture slides 
+Course tools and learning materials
+●
+Discussion Forum
+○
+used for interactions among the students as well as between the students and the instructor. 
+○
+You can ask clarification questions about the concepts, assignments, or anything that could 
+benefit other students
+○
+You are encouraged to answer other students if you know the answer.
+Course Assessment
+●
+Grading scheme: from course syllabus
+○
+Assignments: 12%
+○
+Online Quizzes: 8%
+■
+Are written remotely on MyLS
+○
+Participation/Discussion: 5%
+■
+Short activities in class + answering questions in class + discussion forums
+○
+Midterm tests: 35% : in-person, on paper, any number of hand-written cheat-sheets
+○
+Final exam: 40%: in-person, on paper, any number of hand-written cheat-sheets
+●
+You need to pass one of the midterms and final to pass the course
+○
+You grade in each should be greater than 49%
+Activities in class
+●Are mostly to check understanding.
+●bonus marks for correct answers
+●It will be calculated at the end
+Jan5Questions – Fill out form
+Submission Policy 
+●
+Late policy (for the assignment)
+○
+Each student has a total of 72 hours of late submission allowance
+○
+If you do not have any late submission allowance, there will be a 2% penalty for each late hour
+○
+Request for extension without penalty must be made in writing in advance of the due date.
+■
+Valid medical document
+■
+personal/family emergency: with proof whenever possible
+○
+You are responsible for your files
+■
+Losing files, computer/disk failures, printer problems, etc. are not valid reasons
+○
+Not happy with your grading:
+■
+You have two weeks after the marked material (assignment, quiz, etc..) is returned to 
+you
+Use of Generative AI and Collaboration Policy
+●
+Read the related sections in the syllabus
+What is an Algorithm?
+●
+History: Abdullah Muhammad ibn Musa Al-Khw-ariz-mi: father of algorithms: 
+○
+Origin of word algorithm
+■
+https://www.youtube.com/watch?v=oRkNaF0QvnI&ab_channel=BBCIdeas
+●
+Algorithm: An algorithm is a sequence of steps to solve a computational
+problem
+●
+Computational Problem: A description of input and the desired output
+●
+An algorithm transfer input to output
+●
+Example Problem: Sorting
+Example of computational problem: Sorting
+Input: A sequence of n numbers 
+Output: A permutation (reordering)                                   of the input sequence 
+such that 
+Example:
+●
+Input:〈31, 41, 59, 26, 41, 58 〉
+●
+Output: 〈26, 31, 41, 41, 58, 59 〉
+instance of a problem: The input needed to compute a solution to the problem
+Course Goal
+●
+Given a problem, how do we design a good algorithm
+○
+Correct: The algorithm solves the problem correctly 
+■
+The algorithm always returns the desired output for all legal instances of the problem
+■
+The algorithm does not run forever
+○
+Efficient: 
+■
+Efficiency means how much resources such as time or space is needed by the 
+algorithm. 
+■
+We study the behaviors of algorithms on large inputs because that's what matters
+Examples of What You’ll Learn
+●
+Algorithmic thinkings
+●
+Some good algorithms for basic problems
+●
+Paradigms or ways to solve problems
+●
+Proving algorithm correctness
+●
+Assessing algorithm efficiency
+●
+Implementing algorithms
+●
+Algorithm design techniques:
+○
+Every problem needs to be approached individually.
+●
+There is no magic method that can be used to design efficient algorithms.
+●
+It is a creative area of endeavour but the more often you design efficient algorithms the better 
+you will be at algorithm design.
+●
+Standard techniques:
+●
+Greedy algorithms, Divide and Conquer, Dynamic programming.
+●
+Graph Algorithms: Graphs can be used to represent many real-life problems.
+Why Study Algorithm
+●
+Algorithms is the heart of CS
+○
+Operating Systems, 
+●
+Scheduling Algorithms
+●
+Machine Learning
+●
+Closest-pair/Clustering algorithms
+●
+Computer Networks
+●
+Shortest-Paths Algorithms for Routing
+●
+Designing algorithm is creative work
+●
+Important for higher studies, some of the interesting jobs, and other aspects of your life
+
+============================================================
+WEEK 1: Sorting-CP312-Winter2026 (2).pdf
+============================================================
+
+CP 312
+Algorithm Design and Analysis
+Instructor: Masoomeh Rudafshani
+Sorting
+●
+Why Study Sorting?
+○
+Learning to think algorithmically
+●
+Why there are different sorting algorithms?
+○
+Different inputs call for different sorting algorithms
+Counting Sort
+●
+1
+2
+5
+5
+2
+1
+How to specify an algorithm: Pseudo-code
+●
+Natural Language Example:
+○
+“fruit flies like a banana”
+●
+Pseudocode
+Counting Sort
+m = max(A) 
+Count = [0] * (m + 1) # The count of each item in A
+for x in A: 
+Count[x] += 1 
+print(Count)
+A = [] 
+for i in range(m+1):
+A += [i] * Count[i]
+print(A)
+Counting Sort
+●
+When to use?
+○
+The values are discrete and countable
+○
+and the number of groups is limited.
+▪
+N: number of inputs
+▪
+M: number of groups
+▪
+N >> M
+Insertion sort
+Insertion sort
+Insertion Sort
+Insertion Sort: Example: different execution
+Counting Sort vs Insertion Sort
+●
+Which one is better
+Bubble Sort
+●
+The idea is to pop the bubbles
+●
+A Bubble is defined for a pair of 
+adjacent element if they are not 
+in right order, then that is a 
+bubble
+Bubble Sort: Code
+Comparing Bubble sort and Insertion sort
+
+============================================================
+WEEK 2: AsymptoticAnalysis-2 (1).pdf
+============================================================
+
+Analyzing Algorithms
+Asymptotic Analysis
+Reading
+●
+CLR (VERSION 3), Chapter 2, sections 2.1, 2.2, corresponding exercises
+●
+CLR (VERSION 3), Chapter 3, all sections, corresponding exercises
+●
+CLR, version 3:
+○
+https://www.cs.mun.ca/~harold/Courses/Old/CS3600.W23/Files/text.pdf
+●
+https://bohr.wlu.ca/cp164/notes/L08.php#Topics
+Asymptotic Notation
+Big-O
+n0
+Example
+Asymptotic Analysis of Algorithms: Big-Oh 
+n0
+1.
+Notations: 
+1.
+a
+2.
+f(n) = O(g(n)) You should read the equal sign as “is” not 
+equal sign. 
+3.
+Big-O gives an upper bound, corresponds roughly to ≤
+1.
+g(n) is an asymptotic upper bound for f(n)
+f is bounded by a constant times g for 
+n sufficiently large – this is what 
+asymptotic means
+Big-O: Example
+T(n) = 3n2 + 2n + 1 and f(n) = n2. Is this true or not: T(n) = O(f(n)) ?
+Example
+Suppose T(n) = 3n2 + 2n + 1 and f(n) = n100. Can we say that T(n) = O(f(n)) ?
+Example
+Suppose T(n) = 3n2 + 2n + 1 and f(n) = n100. Can we say that T(n) = O(f(n)) ?
+Big-O does not guarantee a tight bound
+Asymptotic Analysis: Big-Theta
+●Big Theta: f(n) is Θ(g(n)) iff there are positive constants c1, c2, n0>0 such 
+that 
+eventually always c1g(n) ≤ f(n) ≤ c2g(n) for all n ≥ n0
+○
+g(n) is a tight asymptotic bound for f(n)
+○
+f(n) is Θ(g(n)) if f(n) is O(g(n)) and g(n) is O(f(n))
+●
+Notation:
+n0
+Theta
+Asymptotic Analysis: Big-Omega
+●Big Omega: f(n) is 𝛺(g(n)) iff there are positive constants n0>0 and c>0 
+such that f(n) ≥ cg(n) for all n ≥n0
+○
+Big-Omega gives a lower bound, corresponds roughly to >=
+○
+g(n) is the asymptotic lower bound for f(n)
+○
+Ω(g(n)) is the set of all functions that have the same or higher rate of asymptotic growth than 
+g(n)
+Notations: 
+n0
+Question
+Prove that                                    implies 
+n0
+Asymptotic Analysis: Various Notations
+Θ: Big-theta 
+notation
+O: Big-O notation
+n0
+n0
+𝛺: Big-Omega notation
+Little-οh
+●
+f(n) is o(g(n)) if for any constant c > 0, there is a constant n0 > 0 such that
+0 ≤ f(n) < cg(n) for all n ≥ n0 }
+●
+Alternatively: ο(g(n)) = { f(n) : for any constant c > 0, there is a constant n0 > 0 
+such that 0 ≤ f(n) < cg(n) for all n ≥ n0 }
+●
+O-notation is like ≤  and o-notation is like  < 
+●
+Intuitively, f(n) = o(g(n)) means f(n) becomes insignificant compared to g(n) as 
+n approaches infinity
+○
+limn→∞f(n)/g(n) = 0
+○
+Using limit, we can compare the growth rate of functions
+ω-notation
+●
+ω(g(n)) = { f(n) : for any constant c > 0, there is a constant n0 > 0 such that 0 ≤ 
+cg(n) < f(n) for all n ≥ n0 }   
+●
+Ω-notation is like ≥ and ω-notation are like >
+●
+limn→∞f(n)/g(n) = ∞
+Little-οh and ω-notation
+●
+Little-oh:  Example
+○
+2n2 = o(n3) (n0 = 2/c +1)
+○
+2n2 ≠o(n2)
+○
+2n2 = O(n2)
+●
+Little-ω: Example
+○
+2n2 = ω(n) 
+○
+2n2 ≠ω(n2).
+○
+2n2 = Ω(n2)
+Asymptotic Notation Properties
+Asymptotic notations properties
+To find that some function T(n) = O(f(n)), we usually do not apply the definition formally but  
+instead use a repository of known results:
+Multiplying by a constant:
+Asymptotic notations properties
+Adding functions
+Multiplying functions
+Proving a property
+●
+Max rule:
+●
+If T1(n) = O(f(n)) and T2(n) = O(g(n)), then T1(n) + T2(n) = max (O(f(n)), O(g(n)))
+○
+If T(n) is a sum of several terms, the one with the largest growth rate is kept and all others 
+omitted.
+●
+Proof:
+○
+if T1(n) = O(f(n)) then, there are constants c1 and n1 such that T1(n) ≤ c1 f(n) when n ≥ n1.
+○
+if T2(n) = O(g(n)) then, there are constants c2 and n2 such that T2(n) ≤ c2 g(n) when n ≥ n2.
+○
+Now, lets n0 = max(n1, n2). Therefore:
+■
+T1(n) ≤ c1 f(n) when n ≥ n0
+■
+T2(n) ≤ c2 g(n) when n ≥ n0
+■
+T1(n) + T2(n) ≤ c1 f(n) + c2 g(n) when n ≥ n0  . Now, lets c3 = max(c1, c2). Therefore:
+●
+T1(n) + T2(n) ≤ c3 f(n) + c3 g(n) when n ≥ n0
+●
+T1(n) + T2(n) ≤ c3 ( f(n) + g(n) ) when n ≥ n0
+●
+T1(n) + T2(n) ≤ 2 c3 max ( f(n) , g(n) ) when n ≥ n0
+○
+T1(n) + T2(n) ≤ c max ( f(n) , g(n) ) when n ≥ n0 and c= 2 c3
+Big-O properties: Example 
+●
+If T1(n) = O(f(n)) and T2(n) = O(g(n)), then T1(n) * T2(n) = O(f(n)), O(g(n))
+○
+If T(n) is a product of several factors, all constants are omitted.
+■
+Example: T(n) = O(2n2) or T(n) = O(n2 + n) are not in correct form. The correct form is T(n) = 
+O(n2).  n2 + n is the sum of two terms, one is O(n2) and the other is O(n). Therefore, the 
+larger one is chosen. Also, 2n2 is the multiplication of two terms that are O(1) and O(n2).
+○
+This is why the running time of two nested loops is O(n2)
+■
+If T(n) is a polynomial of degree n, a0 + a1n + ⋯+ aknk , then T(n) = O(nk)
+●
+If T(n) is constant, then we say that T(n) is O(1)
+Summation Rules
+Assume I is a finite set:
+Summation Rules
+Relationship Between Asymptotic Notations
+●
+Many of the relational properties of real numbers apply to asymptotic 
+comparisons as well. Assume that f(n) and g(n) are asymptotically positive:
+As an exercise try to prove these
+Relationship Between Asymptotic Notations
+Note that the reflexivity property does not hold for the o and ω functions.
+Comparing functions
+There is an analogy between the asymptotic comparison of two functions f and g and 
+the comparison of two real numbers a and b:
+●
+For any two real numbers a and b, exactly one of the following must hold:
+a<b, a=b, or a>b. Are any two functions asymptotically comparable?
+f(n) is asymptotically smaller than g(n)
+f(n) is asymptotically larger than g(n)
+
+============================================================
+WEEK 2: AsymptoticAnalysis-3 (1).pdf
+============================================================
+
+Analyzing Algorithms
+Asymptotic Analysis
+Reading
+●
+CLR (VERSION 3), Chapter 2, sections 2.1, 2.2, corresponding exercises
+●
+CLR (VERSION 3), Chapter 3, all sections, corresponding exercises
+●
+CLR, version 3:
+○
+https://www.cs.mun.ca/~harold/Courses/Old/CS3600.W23/Files/text.pdf
+●
+https://bohr.wlu.ca/cp164/notes/L08.php#Topics
+Asymptotic Analysis
+Analyzing Algorithms: Asymptotic Analysis
+●
+T(n): worst case time complexity of an algorithm as a function of input size
+●
+We want T(n) to be simple to express
+●
+ignoring constant factors and focus on the behavior of the algorithm as the size 
+of the input goes to infinity.
+●
+Look at growth of T(n) as n → ∞ 
+●
+The result is expressed using Big-O, Big-Ω, and Big-Θ notation
+Techniques for Algorithm Analysis
+●
+We express the runtime using     -bound, to have a tight analysis. To achive
+that goal, there are two ways:
+●
+Use     -bounds throughout the analysis and obtain a     -bound for the 
+complexity of the algorithm
+●
+Prove an O-bound and a matching     -bound separately to get a      -bound.
+○
+Sometimes this technique is easier because arguments for O-bounds may use simpler upper 
+bounds (and arguments for Ω-bounds may use simpler lower bounds) than arguments for Θ-
+bounds do.
+Techniques for Loop Analysis
+●
+Identify “elementary operations” that require constant time (denoted Θ(1) time).
+●
+The complexity of a loop is expressed as the sum of the complexities of each 
+iteration of the loop.
+●
+Analyze independent loops separately, and then add the results (use 
+“maximum rules” and simplify whenever possible).
+●
+If loops are nested, start with the innermost loop and proceed outwards. In 
+general, this kind of analysis requires evaluation of nested summations.
+Asymptotic Analysis of Insertion sort
+Asymptotic Analysis of Insertion sort
+Asymptotic Analysis of Insertion sort
+Question
+Does big-O complexity means “worst case time complexity”? Similarly, does big-Ω 
+complexity means “best case time complexity.” ?
+True
+False
+Asymptotic Analysis of Insertion sort
+Asymptotic Analysis of Insertion sort
+Runtime of Insertion sort: Worst case and Best case
+●
+Worst-case:
+○
+The outer loop repeats n times. The inner loop repeats at most n-1 times for each iteration of 
+the outer loop. Therefore runtime is O(n2)
+○
+There is actually a case that takes  c times n2, therefore the worst-case runtime it is  Θ(n2)
+○
+The reverse-sorted permutation proves that the worst-case complexity is Θ(n2)
+●
+Best-case
+○
+It happens when the inner loop does not execute (the input is sorted), so it will be 𝛺(n)
+○
+If you use O, it does not exclude a best-case runtime of 1 or lg n
+○
+The best case actually takes cn, therefore it is Θ(n)
+Logarithms
+A logarithm is simply an inverse exponential function.
+Saying bx = y is equivalent to saying that x = logb y.
+●
+Logarithms represent the number of times a value must be raised by an 
+exponent to reach a certain target.
+●
+Similarly the number of times a value must be divide by a base until we get to 
+1
+Logarithms: Examples
+●
+Logarithms in base 2 reflect how many times we can double one until we get to 
+n or halve n until we get to 1.
+Logarithms: Examples
+●
+Logarithms in base 2 reflect how many times we can double one until we get to 
+n or halve n until we get to 1.
+Logarithms: Examples
+●
+Trees
+○
+How tall a binary tree do we need until we have n leaves?
+○
+The number of potential leaves doubles with each level.
+○
+How many times can we double 1 until we get to n?
+○
+Answer: lg n
+Logarithms: Examples
+●
+Trees
+○
+How tall a binary tree do we need until we have n leaves?
+○
+The number of potential leaves doubles with each level.
+○
+How many times can we double 1 until we get to n?
+○
+Answer: lg n
+Logarithms: Examples
+●
+Bits
+○
+How many bits do you need to represent the numbers from 0 to 2i − 1?
+■
+Each bit you add doubles the possible number of bit patterns, so the number of bits 
+equals lg(2i) = i
+Another Example of Loop Analysis
+sum = 0;
+for i = 1 to n do
+j = i
+while j >= 1 do
+sum = sum + i/j
+j = floor(j/2)
+print(sum)
+Why runtime is important?
+On a computer executing 1 million instruction in a second, running time for varying input 
+size:
+Efficient runtime = Polynomial Time
+●
+An algorithm runs in polynomial time if T(n)=O(nk) for some constant k 
+independent of the input size n.
+●
+Why Polynomial time? 
+○
+If problem size grows by at most a constant factor then so does the running time
+○
+Polynomial-time is the set of running times that have this property 
+○
+Typical running times are small degree polynomials, mostly less than N3, at worst N6 , not N100
+○
+Exponential time: If problem size increases by one, the runtime doubles
+Properties of Logarithms
+The Base is not Asymptotically Important
+Properties of Logarithms
+The Base is not Asymptotically Important
+Comparing growth rate of functions using limit
+Limit technique can be used for comparing growth rate of runtime functions. 
+Suppose that f(n) > 0 and g(n) > 0 for all  n >= 0. Suppose that
+Then
+https://www.utrgv.edu/cstem/utrgv-calculus/limits/limit-laws/index.htm
+Limit Laws
+Limit of an Exponential Function:
+Limit of a Logarithm of a Function
+l'hopital's rule
+https://www.cuemath.com/calculus/l-hopitals-rule/
+Example: Compare f(n) and g(n)
+Example: 
+Compare the growth rate of the following two functions using limit rule:
+f(n)=n2 +17n + 20
+g(n)=n2
+Which one is true?
+A. f(n) = O (g(n))
+B. f(n) = Ω(g(n)) 
+C. f(n) = Θ(g(n))
+Asymptotic bounds for polynomial function
+Let                                                       with  
+Then f(n) is                                                                                                
+Proof.
+Frequently encountered 
+summations while 
+analyzing algorithms
+Big-Oh notation with multiple variables
+Sometimes we will analyze an algorithm’s runtime in terms of several parameters
+Definition. f(m, n) is O(g(m, n)) if there exist constants c > 0, m0 ≥ 0, and n0 ≥ 0, 
+such that 0 ≤ f(m, n) ≤ c · g (m, n) for all n ≥ n0 or m ≥ m0.
+Example:
+●
+f(m, n) = 32mn2 + 17mn + 32n3
+●
+f(m, n) is both O(mn2 + n3) and O(mn3)
+●
+f(m, n) is O(n3) if a precondition to the problem implies m ≤ n
+●
+f(m, n) is neither O(n3) nor O(mn2).
+Application: Analyzing algorithms on graphs with n vertices and m edges
+
+============================================================
+WEEK 3: Analyzing-Recursive-Algorithms (1).pdf
+============================================================
+
+Analyzing Recursive Algorithm 
+Reading
+●
+CLR, Chapter 2, section 2.3, corresponding exercises
+●
+CLR, Chapter 4,
+○
+Sections 4.3, 4.4, 4.5, 4.6 and corresponding exercises
+Outline
+●
+An algorithm may use a recursive technique
+○
+Contains a recursive call to itself
+■
+A solution to the problem uses the solution to the smaller problems
+○
+The runtime is expressed using a recurrence relation
+○
+Goal: Determine the runtime of an algorithm when expressed using recurrence relation
+■
+Example: merge sort
+Binary Search
+Binary Search
+●
+Input: 
+○
+An array of n integers: A[1 … n]
+○
+A key
+●
+Output: 
+○
+If the array contains the key return its position, else return -1
+Binary Search
+Binary Search: Recursive
+Binary Search: Recursive
+Mergesort
+Recursive Step
+●
+Split the array into two half
+●
+Sort each half using mergesort
+●
+Merge the two half 
+Base case: An empty or single-element array is sorted
+Mergesort
+Recursive Step
+●
+Split the array into two half
+●
+Sort each half using mergesort
+●
+Merge the two half 
+Base case: An empty or single-element array is sorted
+Mergesort Algorithm
+Mergesort Algorithm
+Mergesort Algorithm
+Runtime:
+Runtime of recursive algorithms
+●
+Recurrence relation: 
+○
+describes the runtime of a problem of size n in terms of the runtime on smaller inputs.
+●
+General approach for solving a recurrence
+○
+finding an explicit expression of the runtime
+○
+Finding an asymptotic bound for the growth rate
+●
+Techniques to solve recurrence relation 
+○
+Substitution method (educated guess)
+○
+Recurrence tree method: Break the problem down and visualize its recursive structure.
+●
+Both of the above techniques give an intuitive solution. Then we can use 
+induction to formally prove their correctness.
+Solving Recurrence Relation for MergeSort
+1) We assume n is a power of 2 → floor and ceiling are not needed 
+2)
+is a constant and            is multiple of a constant.
+We use the same constant
+Substitution method
+Methods for solving recurrence relation
+There are two methods for solving recurrence relations
+1) Substitution method
+2) Recursion tree
+Technique 1: Substitution method
+●
+Guess a solution by plugging 
+the recurrence into itself until 
+you spot a pattern
+●
+Prove its correctness using 
+induction
+Finding a guess assuming n is 
+a power of 2
+n = 2k
+n / 2k = 1 
+log2
+n = k
+Technique 1: Substitution method: proving using induction
+Proving the correctness of guess using induction. In other words,
+prove T(n) = cn + cn log n
+Proof: base case, if n = 1, then T(n) = cn + cn lg n = c = T(1)
+inductive step: 
+●
+hypothesis: assume the claim holds for all m < n that are powers of two. So It is true for n/2
+●
+Induction step: 
+Technique 1: Substitution method: proving using induction
+Proving the correctness of guess using induction. In other words,
+prove T(n) = cn + cn log n
+Proof: base case, if n = 1, then T(n) = cn + cn lg n = c = T(1)
+inductive step: 
+●
+hypothesis: assume the claim holds for all m < n that are powers of two. So It is true for n/2
+●
+Induction step: 
+What if n is not a power of 2?
+The previous inequality is true if n is a power of two.
+Since the function T(n) is increasing, then                                  where n’ is the first 
+power of two larger than n:
+So, if we prove a bound for T(n’) we can use that to get a bound for T(n)
+What if n is not a power of 2?
+The previous inequality is true if n is a power of two.
+Since the function T(n) is increasing, then                                  where n’ is the first 
+power of two larger than n:
+So, if we prove a bound for T(n’) we can use that to get a bound for T(n)
+Methods for solving recurrence relation
+Substitution method
+Recursion tree
+Recursion Tree
+Recursion Tree
+Solve the following:
+cn lg n + theta(n)
+Geometric series
+When |x| < 1, the series converges to the value 1/(1-x)
+https://en.wikipedia.org/wiki/Geometric_series
+Master's Theorem
+Master’s Theorem
+The “Master Theorem” provides a formula for the solution of many recurrence 
+relations typically encountered in the analysis of recursive algorithms 
+Master Theorem
+Example
+Using substitution method
+Using recursion tree
+Mergesort analysis using master theorem
+a=2, b=2, k=1  → logb a = 1 → T(n) = O(n log n)
+Example: using master's theorem
+T(n)=2T(n/2) + c
+T(1) = 0             
+Example: using substitution method 
+T(n)=2T(n/2) + c
+T(1) = 0             
+Assume n=2k you can show that by substitution, T(n) = 2n-1
+Example: using substitution method 
+T(n)=2T(n/2) + c
+T(1) = 0             
+Assume n=2k you can show that by substitution, T(n) = 2n-1
+Examples
+An example of recurrence relations
+Solve the following recurrence relation:
+Idea: Changing variables
+
+============================================================
+WEEK 3: Divide-and-Conquer-1 (1).pdf
+============================================================
+
+Divide-and-Conquer 
+Algorithms
+Readings
+Counting Inversion:
+Reading: CLR (edition 3) : Chatepr 2, problem 2-4
+Extra Reading:
+https://www.geeksforgeeks.org/inversion-count-in-array-using-merge-sort/
+Divide-and-Conquer technique
+●
+Given a problem of size n,
+●
+Divide: Divide (break) the problem into a subproblems of size n/b
+○
+They are smaller instances of the same problem
+○
+a ≥ 1, b > 1.
+●
+Conquer: Solve each subproblem recursively. If the subproblem sizes are 
+small enough just solve them in a straightforward manner
+●
+Combine: Combine solutions of subproblems to get overall solution. 
+●
+T(n) = aT(n/b ) + [work for merge] 
+Mergesort
+●
+A divide and conquer algorithm
+Counting Inversion
+●
+Input: a sequence of number: 
+●
+Output: the number of inversions. 
+○
+Two indices i < j form an inversion if  
+Counting Inversion
+●
+Applications:
+○
+A website tries to match your preferences with those of other people on the Internet
+■
+Measure similarity between your ranking and other’s ranking
+■
+Recommend new things to you which are the items in the list of people with ranking 
+similar to you
+1         2         3          4        5
+2         4         1          3        5
+●
+How many pairs are ranked differently in the two lists?
+●
+How many pairs of lines cross
+●
+In other words, count number of inversions = number of pairs out of order in 
+the second list
+Questions
+What array with elements from the set {1,2, …, n} has the most inversion?
+Counting Inversion: Brute-force solution
+Check all pairs 
+Runtime: O(n2)
+Example: 4, 6, 1, 5, 2, 3 
+def count_inv(A):
+n = len(A) 
+count = 0  
+for i=0 to n-1:
+for j=i+1 to n-1:
+if A[i] > A[j]:
+c += 1
+return count
+Counting Inversion: First Divide-and-Conquer algorithm
+●
+Example:
+○
+Input: A = [ 4, 6, 1, 5, 2, 3] 
+○
+Output: Count the number of inversions
+Counting Inversion: First Divide-and-Conquer algorithm 
+●
+CountInversion (A)
+○
+Divide: Split the list into two parts of roughly the same size: L (Left) and R (Right)
+○
+Conquer: Recursively count number of inversions in L (llinv) and R (rinv)
+▪
+Llinv= CountInversion(L)
+▪
+Rlinv= CountInversion(R)
+○
+Combine: Count inversion between L and R: LRinv
+▪
+For each element i in R count how many elements in L are greater than i
+○
+return Linv + Rinv + LRinv
+●
+Runtime: T(n)= 2T(n/2) + O(n2)
+Counting Inversion: Efficient Divide-and-Conquer
+Idea: Recursively sort the input array and count the number of inversion when merging
+●
+CountInversion (A)
+○
+Divide: Split the list (A) into two parts L and R
+○
+Conquer: Recursively sort and count number of inversions in L (Linv) and R (Rinv)
+○
+Combine: merge and count inversion between L and R: LRinv
+■
+i=0, j=0, LRinv = 0
+■
+Perform merge operation between L and R,
+■
+Scan L and R from left to right
+■
+Compare L[i] and R[j]
+●
+If L[i] < R[j],           
+○
+L[i] is not inverted with any element left in R
+○
+Append L[i] to sorted output list 
+○
+i++
+●
+elif L[i] > R[j], 
+○
+then R[j] is inverted with every element left in L
+○
+Append L[j] to sorted output list; j++
+○
+LRinv = LRinv + #elements in L from i to the end
+○
+return Linv + Rinv + LRinv
+Runtime: T(n)= 2T(n/2) + O(n)
+Merge-Count code
+
+============================================================
+WEEK 3: Reduction (1).pdf
+============================================================
+
+Reduction
+Readings
+https://leetcode.com/problems/3sum/description/
+https://leetcode.com/problems/two-sum/description/
+Reduction
+Algorithm design technique:
+Using known algorithms to solve new problem. Don’t reinvent the wheel!
+Example: 2SUM and 3SUM
+2-Sum Problem
+●
+Input:
+○
+An array of n integers: A[1 … n]
+○
+A target value: m
+●
+Output:
+○
+Indices i, j such that A[i] + A[j] = m
+Example: A=[5, 12, 11, 2, 3, 22, 20] and m=23
+2-Sum Problem: first algorithm (brute force)
+Algorithm
+for i = 1 to n do
+for j = i to n do
+If A[i] + A[j] ==m 
+return (i, j)
+return fail
+Runtime: 
+Can we do better?
+2-Sum Problem: second algorithm
+Algorithm
+Sort A
+for each A[i]
+Perform a binary search to find m-A[i]
+Runtime: O(n lg n) + n x O(lg n) 
+Can we do better?
+sort
+Binary 
+search
+2-Sum Problem: third algorithm (Two pointers: Best one)
+●
+Algorithm. Instead of multiple search scan the array from both sides
+●
+A = [2, 3, 5, 11, 12, 20, 22], m=23
+Sort A
+i=1, j=n
+while i <= j do:
+s = A[i] + A[j]
+if s > m:
+j = j-1
+elif s < m
+i = i+1
+else 
+return i,j
+return fail
+●
+Runtime: O(n)  (after sorting) 
+The 3-Sum Problem
+●
+Input:
+○
+An array of n integers: A[1 … n]
+○
+A target value: m
+●
+Output:
+○
+Are there i,j,k such that A[i] + A[j] + A[k] = m
+The 3-Sum Problem
+●
+Input:
+○
+An array of n integers: A[1 … n]
+○
+A target value: m
+●
+Output:
+○
+Are there i,j,k such that A[i] + A[j] + A[k] = m
+First Algorithm (brute force). Check all triplets (i, j, k)
+Runtime: O(n3)
+The 3-Sum Problem: Reducing 3-Sum to 2-Sum
+Second Algorithm
+●
+We can reduce 3Sum to 2Sum (Solve 3-Sum by calling 2-Sum
+●
+We want A[i] + A[j] + A[k] = m, that is, A[i] + A[j] = m - A[k]
+●
+So run 2Sum with target m-A[k] for each k
+3sum(A, m)
+Sort(A)
+for k=1 to n
+r=2-sum(A, m-A[k])
+if r is not fail
+return r
+return fail
+●
+Runtime: O(n . n lg n) = O(n2 lg n)
+●
+2sum was O(n log n) + O(n). We only need to sort once. Therefore:
+●
+Runtime = O(n log n) + O(n2) = O(n2)
+
+============================================================
+WEEK 4: Divide-and-Conquer-2 (1).pdf
+============================================================
+
+Divide-and-Conquer 
+Algorithms
+Readings
+●
+Maximum subarray
+○
+Reading: CLR (edition 3) : Chapter 4, section 4.1
+Divide and Conquer technique: Runtime
+●
+Develop a divide and conquer algorithm
+●
+The recurrence relation is similar to the ones we have seen so far
+Maximum Contiguous Subarray a.k.a. Bentley’s Problem 
+●
+Input: 
+○
+An array of n integers: A[1 … n]
+●
+Output: 
+○
+Alternative Output:
+■
+Indices i and j that maximizes
+Maximum Subarray
+●
+Example1:
+○
+Input: 1, 2, 3, 0, 4, 5, 6, 7
+○
+Output: 
+●
+Example2:
+○
+Input: -1, -2, -3, 0, -4, -5, -6, -7
+○
+Output: 
+●
+Example3:
+○
+Input: 1, -2, 4, 0, 2, -1, 3, -1
+○
+Output: 
+Bentley’s Problem
+●
+Example1:
+○
+Input: 1, 2, 3, 0, 4, 5, 6, 7
+○
+Output: 28
+●
+Example2:
+○
+Input: -1, -2, -3, 0, -4, -5, -6, -7
+○
+Output: 0
+●
+Example3:
+○
+Input: 1, -2, 4, 0, 2, -1, 3, -1
+○
+Output: 8
+Solution 1: Brute-force
+●
+Try all possible subarrays and select the one with the maximum sum
+●
+I.o.w, Calculate the value of                 for each pair             and return the 
+maximum value
+Runtime:  
+MS(A)
+n = len(A)
+max = 0;
+for i = 1 to n do
+for j = i to n do
+// compute sum of subarray A[i]..A[j]
+Sum = 0
+for k = i to j do
+sum = sum + A[k]
+// compare to maximum
+if sum > max then 
+max = sum
+return max
+Can we do better?
+Solution 2: Better Brute-force
+●
+A modification to the previous algorithm: getting rid of the innermost loop
+●
+for a fixed i, sum[i…j] = sum[i...j-1]+A[j]
+Runtime: 
+MS(A)
+max = 0
+n = len(A)
+for i = 1 to n do
+sum = 0
+for j = i to n do
+// compute sum of subarray A[i]..A[j]
+sum = sum + A[j]
+// compare to maximum
+if sum > max then 
+max = sum
+return max
+Can we do better?
+Solution 3: Another Brute-force
+●
+We can compute the sum in constant time if we do a little bit of pre-
+computation:
+○
+B[i] = sum of A[1] + … + A[i]
+○
+A[i] + … + A[j] = B[j] - B[i - 1]
+Runtime:
+MS(A)
+n = len(A)
+B[1] = A[1]
+for i = 2 to n do
+B[i] = B[i-1] + A[i]
+max = 0
+for i = 1 to n do
+for j = i to n do
+// compare to maximum
+if B[j] - B[i-1] > max then 
+max = B[j] - B[i-1]
+return max
+Can we do better?
+Solution 4: Divide-and-Conquer: Idea
+●Idea:
+○
+Divide given array, A, into two equally-sized parts 
+○
+The solution must either be entirely in the left part, or entirely in the right part, or it must be 
+crossing the partition line
+●Example
+○
+Case1: optimal solution entirely in L: 9, -3, 4, -5, -2, -5, 3, -1
+○
+Case2: optimal solution entirely in R: -1, -2, -3, -4, 1, 2, 3, 4
+○
+Case3: optimal solution crosses the partition: 1, -7, 4, 0, 2, -1, 3, 0
+Question
+●Question
+○
+Case1: optimal solution entirely in L: 9, -3, 4, -5, -2, -5, 3, -1
+○
+Case2: optimal solution entirely in R: -1, -2, -3, -4, 1, 2, 3, 4
+○
+Case3: optimal solution crosses the partition: 1, -7, 4, 0, 2, -1, 3, 0
+What is the solution in case 1
+What is the solution in case 2
+What is the solution in case 3
+Solution 4: Divide-and-Conquer
+MS(A)
+●Divide given array, A, into two equally-sized parts 
+●MS(L): Find the maximum subarray in the left part
+●MS(R): Find the maximum subarray in the right part
+●MSMid: Find the maximum subarray that crosses the midpoint
+●return max (MSA(L), MSA(R), MSMid)
+Finding maximum subarray crossing midpoint
+●
+Suppose A[i…j] is the maximum subarray crossing the midpoint, m.
+○
+Such a crossing subarray can be broken into two pieces A[i…m] and A[m…j].
+●
+Then, A[i…m] must be a maximum subarray ending at m
+○
+Proof by contradiction.
+■
+If not, there is another subarray, A[i’...m] ending at m and has a sum larger than A[i…m]
+■
+It means either A[i’...m] has a larger sum than A[i…m] and so A[i’...j] has a larger sum→ 
+Imposiible since A[i…j] was the maximum subarray 
+●
+A[m+1...j] must be a maximum subarray starting at m+1
+○
+Proof like the above one
+●
+So, the problem is:
+○
+Find the maximum subarray that ends in mid: A[i...m]
+○
+Find the maximum subarray that starts with mid+1:  A[m+1..j]
+■
+Maximum subarray crossing midpoint is the subarray A[i...j] 
+■
+Finding a maximum subarray with a fixed starting/ending point can be done in O(n) time
+Solution 4: Divide-and-Conquer: example
+Example: 1, -7, 4, 0, 2, -1, 3, 0
+Solution 4: Divide-and-Conquer: Code 
+Can we do better?
+
+============================================================
+WEEK 4: Divide-and-Conquer-3 (1).pdf
+============================================================
+
+Divide-and-Conquer 
+Algorithms
+Readings
+Closest pair: Chapter 33, section 33.4
+Extra Reading:
+https://www.geeksforgeeks.org/closest-pair-of-points-using-divide-and-conquer-
+algorithm/
+Finding the closest pair of points
+The Closest pair problem
+●
+Input: a set of n points in the plane (2D)
+●
+Output: a pair of closest point
+○
+Find pair p and q such that dist(p, q) is minimum over all pairs
+●
+Assumption: 
+○
+The points are distinct, n is a power of 2
+The Closest pair problem: Solution 1: Brute-Force
+●
+Try all pairs
+○
+Find the distances between all pairs of point
+○
+Take the minimum of distances
+●
+Runtime: Θ(n2)
+The Closest pair problem: One-dimensional points
+●
+Input: n points on the real line
+●
+If the points are sorted, then two closest points are neighbor to each other 
+●
+Algorithm:
+○
+Sort the points
+○
+examine the points from left to right to find the minimum distance
+●
+Runtime: O(n lg n) + O(n) : O(n log n)
+The Closest pair: Divide and Conquer: Idea
+●
+Divide
+○
+Split the set into two equal parts: Left half, L, right half, R 
+each with n/2 points
+○
+How to do the division?
+●
+Conquer:
+○
+Recursively find the distance between closest pair within 
+L --> d1
+○
+Recursively find the distance between the closes pair 
+within R --> d2
+○
+let d=min(d1 , d2)
+●
+Combine: 
+○
+dcross= closest crossing pair with one point in L and one 
+point in R
+●
+return min(d1 , d2, dcross)
+Runtime: T(n)=2 T(n/2) + Time for combine/dvide
+Observations
+●
+Suppose d is the minimum distance of 
+all pairs in L or R
+●
+Observation 1: 
+○
+If the closest pair crosses m, they must be 
+within 2d-wide strip around m. Why?
+Runtime: T(n)=2 T(n/2) + O(n2)
+In the worst case all points will be 
+within the strip
+Observations
+●
+Consider the 2d-wide 
+strip around m
+●
+We divide the narrow 
+region into square 
+boxes of side length 
+d/2 as shown in the 
+picture..
+●
+How many points can be 
+in a 2dxd rectangle?
+No two points lies in the same d/2 x d/2 square.
+Proof, if so, their distance would be less than d. This contradicts with the closest pair within 
+L and R have minimum distance of d
+Observations
+Suppose p and q are the closest crossing pair. if p 
+in L (within the strip) and q in R (within the strip) 
+and dist(p, q) < d
+●
+q is on the right side of m and less than d 
+units away from line m
+●
+p is on the left side of m and d units away 
+from line m. 
+●
+p and q are within d units of each other 
+vertically, | yq - yp| < d
+●
+p and q must be  within a dx2d rectangle 
+centered at line m. They must be in the 
+green area.
+Observation 2: To find the crossing closest points, 
+each point in the strip needs only to compute 
+distances with points within the green area. For 
+points outside the green area , their distance 
+would be more than d and would not be closest.
+Observations Implications
+●
+Observation 1:
+○
+there is at most 8 point in the green area, 
+●
+Observation 2: 
+○
+Each point needs only to compute 
+distances with points within the green 
+area.
+Therefore, each point only needs to 
+compute distances with at most 7 other 
+points in order to search for the closest 
+crossing points (i.e. pairs with distance at 
+most d)
+●
+For each point, it suffices to 
+compute distance to O(1) other 
+points
+Closest pair: Combine step: Finding Closest Crossing pair
+●
+Sort the points within the strip 
+according to their y-coordinates
+●
+For each point p, check the 
+distance to the next 7 points
+○
+to check if ∃q so that dist(p, q) < d
+●
+Similar to one-dimensional 
+problem
+●
+Now the combine step is O(n)
+Closest pair: Divide and Conquer Algorithm
+●
+Closest-pair(p1, …, pn)
+○
+Base-case: if n<=3 return brute-force solution
+○
+Divide:
+■
+Divide the plane by the vertical line that bisects the set into L and R
+●
+Find the dividing line L by computing the median using the x-value: Time: O(n)
+○
+If several points lie on the vertical line, we divide them arbitrarily
+○
+Conquer: 
+■
+d1 = Closest-pair(points in L)
+■
+d2 = Closest-pai(points in L)
+■
+d = min(d1,d2)
+○
+Combine:
+■
+Do a linear scan and remove all points further than d from line m: O(n)
+■
+Check to see if there is any closest crossing points
+●
+Sort the points in non-decreasing order by their y-value: O(n lg n)
+●
+For each point, compute its distance to the next 7 points in this y-ordering: O(n)
+○
+Update d if the distance is less than d
+○
+return the d
+Runtime: T(n) = 2 T(n/2) + O(n lg n) →O(n lg2 n) 
+Closest pair: reducing runtime to O(n lg n)
+●
+How to improve to O(n lg n) ?
+○
+Improve combine step:
+■
+Don’t sort points in strip from scratch in each recursive call
+■
+Instead, sort the points by y-values once in the beginning and use this ordering 
+throughout the algorithm. This removes the need to sort the points in combine step and 
+reduces the combine time complexity to O(n) and the overall time complexity of the 
+algorithm to O(n log n).
+●
+Improve divide step:
+■
+Sort points by x-coordinates at the beginning, before calling the recursive algorithm.
+■
+Use the sorted list in the divide step.
+■
+Now, there is no need to compute the median x value of the points during the recursion. 
+Instead, we can sort the points by their x-values just once at the start and use this sorted 
+list for the for the dividing step. While this won’t change  the worst-case time complexity, 
+it can enhance performance in practice.
+Closest pair: O(n lg n) algorithm 
+●
+Sort all the points according to their x-coordinates
+●
+Sort all the points according to their y-coordinates
+●
+Closest-pair(p1, …, pn) 
+○
+Base case: if n<=3 return brute-force solution
+○
+Divide:
+■
+Use the sorting points and use the middle one to divide the points: Time: O(n)
+●
+If several points lie on the vertical line, we divide them arbitrarily
+○
+Conquer: 
+■
+d1 = Closest-pair(points in L)
+■
+d2 = Closest-pai(points in L)
+■
+d = min(d1,d2)
+○
+Combine:
+■
+Scan through the list of points sorted according to y coordinates and include those that are within 
+the strip
+■
+Check to see if there is any closest crossing points
+●
+For each point, we compute its distance to the next 7 points in this y-ordering: O(n)
+●
+Update d if the distance is less than d
+○
+return d
+Runtime: T(n) = 2 T(n/2) + O(n) →O(n lg n) 
+
+============================================================
+WEEK 5: Divide-and-Conquer-4 (1).pdf
+============================================================
+
+Divide-and-Conquer 
+Algorithms
+Readings
+●
+Integer multiplication
+○
+Vazirani textbook: http://algorithmics.lsi.upc.edu/docs/Dasgupta-Papadimitriou-Vazirani.pdf
+■
+Chapter 2, section 1
+●
+Matrix multiplication
+○
+Vazirani textbook: http://algorithmics.lsi.upc.edu/docs/Dasgupta-Papadimitriou-Vazirani.pdf
+■
+Chapter 2, section 5
+○
+CLRS, edition three
+■
+Chapter 4, section 4.2
+Integer Multiplication
+Integer Multiplication
+●
+Input: 
+○
+2 n-digit integers, X = x1x2…xn, Y = y1y2…yn
+●
+Output: 
+○
+Z = X .Y
+Integer Multiplication: brute-force (grade school) method
+Example:
+Runtime for : O(n2)
+●
+We are counting number of shift, addition, and multiplication operations. Each 
+one of these operations are constant time
+Integer Multiplication: brute-force (grade school) method
+Example:
+Runtime for : O(n2)
+●
+We are counting number of shift, addition, and multiplication operations. Each 
+one of these operations are constant time
+Divide-and-Conquer: First Algorithm
+●
+X = ab, Y = cd, X = a 10n/2 + b, Y = c 10n/2 + d
+○
+Each of a, b, c, d is of size n/2
+●
+XY = ( a 10n/2 + b ) . ( c 10n/2 + d ) = ac 10n + (ad + bc) 10n/2 + bd
+Divide-and-Conquer: First Algorithm
+●
+Divide each number into n/2 digits integer
+●
+Recursively multiply n/2 digits numbers
+●
+Merge solutions: by shift and addition operations
+Divide-and-Conquer: First Algorithm
+●
+Pseudocode:
+●
+Runtime: 4 T(n/2) + O(n)
+●
+Using Master Theorem, a=4, b=2, k=1, a=4 > bk = 2
+function DC-Mult1(X, Y ):
+Base Case:
+if (X or Y is single digit)     
+return X.Y
+a = first n/2 digits of X
+b = last n/2 digits of X
+c = first n/2 digits of Y
+d = last n/2 digits of Y  
+ac = DC-Mult(a, c)
+ad = DC-Mult(a, d)
+bc = DC-Mult(b, c)
+bd = DC-Mult(b, d) 
+return ac10n + (ad + bc)10n/2 + bd
+O(n)
+3 additions: O(n)
+Divide-and-Conquer: Karatsuba (1960)
+XY= ( a 10n/2 + b ) . ( c 10n/2 + d ) = ac 10n + (ad + bc) 10n/2 + bd
+Divide-and-Conquer: Karatsuba (1960)
+XY= ( a 10n/2 + b ) . ( c 10n/2 + d ) = ac 10n + (ad + bc) 10n/2 + bd
+Observation: We want to have sum of ad+bc. We do not need ad or bc themselves, 
+observed by Carl Friedrich Gauss 
+(a + b) × (c + d) = ac + (ad + bc) + bd
+ad + bc = (a + b) × (c + d) - ac - bd
+Number of multiplications are 3: 
+●
+ac
+●
+bd 
+●
+(a + b) × (c + d)
+Runtime: 
+Integer Multiplication
+●
+Exercise: Generalize Karatsuba to do 5 size n/3 subproblems
+○
+Results in an algorithm with runtime 
+●
+What if X has n digits and Y hax m digits and n ≫m
+○
+Break X into O(n/m) chunks, each having m digits
+○
+Multiply each chunk by Y
+○
+Add up all products, taking into account the shifts
+Runtime: 
+●
+Asymptotically faster methods for larger n:
+○
+Schonhage & Strassen (1971): O(n(log n)(loglog n)) (used in practice) 
+○
+Recent breakthrough (2019): O(n log n)
+Question
+●
+How Karatsuba algorithm would compare in efficiency to the standard 
+multiplication algorithm when dealing with smaller numbers? 
+Matrix Multiplication
+Matrix Multiplication
+Input: 2 nxn matrices A and B
+Output: C = AxB
+count operations {+, −, ×} 
+Matrix Multiplication
+Brute-force Algorithm:
+Matrix Multiplication
+Pseudocode:
+Runtime: O(n3)
+●
+count number of arithmetic operations. Assume each operation {+, −, ×} takes 
+constant time
+function MM(A, B):
+C = int[n][n];
+for i = 1 to n
+for j = 1 to n
+C[i][j] = 0
+for k = 1 to n
+C[i][j] += A[i][k].B[k][j]
+return C
+Matrix Multiplication: Divide-and-Conquer
+Pseudocode:
+Runtime: T(n) = 8 T(n/2) + c (n/2)2
+Using Master Theorem: a=8, b=2, k=2, a > bk → nlog2 8  = O(n3)
+function DC1-MM(A, B)
+C11 = DC1-MM (A11 , B11)+ DC1-MM (A12 x B21 )
+C12 = DC1-MM (A11 x B12) + DC1-MM ( A12B22 )
+C21 = DC1-MM (A21 , B11) + DC1-MM ( A22 x B21)
+C22 = DC1-MM (A21 , B12) + DC1-MM (A22 , B22 )
+return C = C11 C21 C12 C22
+Divide-and-Conquer: Strassen’s algorithm
+●
+like idea for integer multiplication, reduce the number of multiplications
+●
+Define the following matrices and use them to compute C
+C11 = Z5 + Z4 - Z2 + Z6
+C12 = Z1 + Z2
+C21 = Z3 + Z4
+C22 = Z5 + Z1 - Z3 + Z7
+Divide-and-Conquer: Strassen’s algorithm
+●
+8 additions
+●
+7 multiplications
+●
+10 additions
+Runtime: 
+Using Master Theorem: a=7, b=2, k=2, a=7,  a > bk = 4  
+Therefore:
+Exercise: Try to solve the above recurrence relation using recursion tree method
+The Centrality of Matrix Multiplication
+●
+Suppose two n × n matrices can be multiplied in time O(n𝟂): 2 ≤ a ≤ 3
+●
+Many problems can be solved in O(n𝟂):
+○
+computing det A 
+○
+computing A−1
+●
+Many problems are at least as difficult as matrix multiplication
+Reduction of matrix multiplication to matrix inversion
+Suppose you want to multiply matrices A and B and you have an algorithm for 
+matrix inversion:
+Reduction of matrix inversion to matrix multiplication
+●
+If we can multiply two matrices fast, we can also invert them fast
+●
+Suppose we want to find the inverse of Matrix M 
+Runtime: T(n) = 2 T(n/2) + c (n/2)𝟂
+Using Master Theorem, T(n) = O(n𝟂)
+
+============================================================
+WEEK 5: Divide-and-Conquer-5 (1).pdf
+============================================================
+
+Divide-and-Conquer 
+Algorithms
+Readings
+●
+Quicksort
+○
+Reading: CLR (edition 3) : Chapter 7, sections 7.1 and 7.2
+○
+Introduction to Algorithms, a creative approach (for the average case analysis of quicksort)
+Quicksort
+quicksort
+Mergesort→ O(n logn)
+Can we do better?
+Needed extra space, not an in-place sorting algorithm
+What is in-place sorting? An in-place sorting algorithm uses constant space for 
+producing the output (modifies the given array only). It sorts the list only by 
+modifying the order of the elements within the list.
+Quick Sort idea
+Quicksort: initial idea
+●
+Given an input array,
+●
+If the number of elements in an array is zero or one, then return
+●
+Divid: partition the array into two subarrays around a pivot x:
+○
+choose a number, x, (pivot), and then rearrange the array so that 
+○
+All elements less than or equal to x are before x.
+○
+All elements greater than x are after x.
+○
+x is in the position it would occupy if the array is sorted
+●
+Conquer: Sort each subarray recursively
+●
+Combine: no task is needed since the two parts already occupy the correct positions in 
+the array..
+Key point: Linear time partitioning 
+Partitioning 
+42
+33
+18
+19
+53
+99
+25
+66
+25
+33
+18
+19
+42
+66
+53
+99
+Pivot is 42
+Partitioning 
+42
+33
+18
+19
+53
+99
+25
+66
+19
+42
+66
+33
+53
+18
+25
+99
+Pivot is 42
+Partitioning: 
+●
+Input: A[p,r] where p ≤ r-1 
+●
+Output: a rearrangement of the input array into two subarrays A[p .. q-1] and A[q+1 .. 
+r]:
+○
+Each element in A[p .. q-1] is less than or equal to A[q]
+○
+Each element in A[q+1 ..r] is greater than or equal to A[q]
+○
+The value of q is returned by the algorithm 
+●
+The pivot element is A[r] and at the end of the algorithm is placed in position q
+Partitioning: Example: 
+Quicksort Algorithm
+QuickSort: Runtime Analysis
+QuickSort: Runtime Analysis
+●
+Worst-case analysis:
+○
+Worst case happens when partitioning produces one subproblem with n-1 elements and one 
+with 0 elements
+■
+Input sorted or reverse sorted.
+■
+Partition around min or max element.
+○
+Assuming worst  case happens in every recursion call
+T(n)     = T(0) + T(n − 1) + Θ(n) 
+= Θ(1) + T(n − 1) + Θ(n)
+= T(n − 1) + Θ(n) = Θ(n2)
+○
+T(0): One side of partition always has no elements
+Worst-case recursion tree
+QuickSort: Runtime Analysis
+Best-case Analysis:
+Partition splits the array evenly:
+T(n) = 2T(n/2) + Θ(n)  (same as merge sort)
+QuickSort: Runtime Analysis: Best-case
+Almost-best case (balanced partitioning)
+What if the split is always 1/10 :  9/10 ?
+What is the solution to this recurrence?
+QuickSort: Runtime Analysis: almost-best case 
+QuickSort: Runtime Analysis: average case
+●
+What is the average-case analysis?
+○
+Averaging the running time over all possible inputs
+○
+Assuming all the elements have the same probability of being selected as the pivot.
+●
+Intuition:
+○
+Runtime of quicksort depends on the relative ordering of the values in the array
+○
+Given a random input array, it is unlikely to have the same partitioning on every level
+■
+Some of them well balanced and some unbalanced
+■
+About 80 percent of the time the partition produces a split that is more balanced that 9 to 
+1
+○
+In the average case
+■
+partition produces a mix of good and bad splits
+■
+In the recursion tree the good and bad splits are distributed randomly throughout the tree
+■
+Suppose good (best case) and bad (worst case) splits alternate levels in the tree 
+Runtime Analysis: average case intuition
+●
+The split at two consecutive levels in the recursion tree:
+○
+Bad splits followed by good splits:
+■
+Cost: Θ ( n ) + Θ ( n-1 ) =  Θ ( n )
+■
+Result: three arrays of  sizes 0, (n-1)/2 and (n-1)/2 - 1
+○
+Good split: 
+■
+Two subarrays of size (n-1)/2
+■
+Cost: Θ ( n )
+-1
+QuickSort: Runtime Analysis: average case
+●
+What is the average-case analysis?
+○
+Averaging the running time over all possible inputs
+○
+Assuming all the elements have the same probability of being selected as the pivot.
+●
+Runtime of quicksort if the i-th smallest element is the pivot
+●
+T(n) = cn + T(n-i)  + T(i-1) 
+●
+It has n-1 comparisons for the partition and then we need to sort two smaller 
+sequences of sizes i-1 and n-i
+●
+If each element has the same probability of being selected, then the average 
+runtime is:
+QuickSort: Runtime Analysis: average case
+
+============================================================
+WEEK 5: Sorting-Continued (1).pdf
+============================================================
+
+More on Sorting
+Readings
+Linear time sorting
+Sorting Algorithm not based on comparison
+●
+Bucket Sort:
+○
+Allocate a sufficient number of boxes – buckets 
+○
+Put each element in the corresponding bucket
+○
+Sort each bucket using a simple algorithm
+○
+Concatenate the sorted lists
+●
+Example: To sort n elements which are integer in the range 1 to m
+○
+Allocate m buckets
+○
+For each element, we put it in the bucket corresponding to its value
+○
+At the end, we scan the buckets in order and collect all the elements
+○
+Runtime: O(m + n), if m = n → O(n)
+○
+If m is very large relative to n→ O(m) is very large
+○
+Space complexity: O(m) → serious problem for large m
+Bucket Sort: Limitations
+●
+The values must come from a limited range that is known in advance
+●
+So many values → large bucket size → expensive sorting in each bucket
+●
+Find the bucket to put the element into should be done easily 
+○
+in constant time and without comparison
+○
+Done based on the values of elements
+○
+Input: 3, 10, 1345, 4, 200000000, 1
+Radix sort
+Idea:
+●
+Sort using bucket sort with respect to the least significant digit
+●
+Sort using bucket sort with respect to the second least significant digit
+●
+Sort using bucket sort with respect to the third least significant digit
+●
+…
+●
+Sort using bucket sort with respect to the the most significant digit
+Runtime of Radixsort
+●
+Sorting n d-digits numbers:
+●
+d iterations and each iteration takes O(n) (because we are using bucket sort) 
+→ runtime: O(nd)
+●
+To sort n numbers in the range {1,..,n} 
+●
+If the numbers are represented in base 10 → d=⎣log10 n⎦+ 1
+○
+n=4567 → d = ⎣log10 4567⎦+ 1 = 3+ 1 =4 →runtime = O(nd) = O(n log n) 
+●
+What if we use base=100 instead of base 10
+○
+More number of buckets (more space)
+○
+Fewer iterations
+
+============================================================
+WEEK 5: non-dom_points.pdf
+============================================================
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+============================================================
+WEEK 6: Divide-and-Conquer-6.pdf
+============================================================
+
+Divide-and-Conquer 
+Algorithms
+Readings/Resources
+●
+CLRS, Chapter 33, sections 33.3
+●
+Convexhull
+○
+https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-
+2015/7463c413c944ed72b46a3c3d02b49448_MIT6_046JS15_lec02.pdf
+Convex Hull
+Convex Hull
+●
+Input: n points in plane: S = {(xi, yi) | i = 1, 2,...,n}
+○
+Assumptions:
+■
+no two points have same x coordinate, no two have same y coordinate, and no three in a 
+line for convenience.
+●
+Output:
+○
+Convex Hull ( CH(S) ): smallest convex polygon containing all points in S
+Convex Hull
+●
+How to specify a convex hull:
+○
+By representing it as a sequence of points that are on the boundary of the hull in clockwise 
+order.
+Convex Hull: Brute force
+●
+Test each line segment (between every pair of points) to see if it makes up an 
+edge of the convex hull
+○
+If the rest of the points are on one side of the segment, the segment is on the convex hull.
+○
+else the segment is not.
+Runtime:
+Can we do better?
+Convex Hull: Divide and Conquer
+●
+Finding convex hull of a set of points, S
+●
+Sort points by x-coordinates (once and for all, O(n log n))
+●
+CH (S)
+○
+Base case:
+○
+Divide S into left half, A, and right half, B, by x coordinates
+○
+HL = CH (A) 
+○
+HR = CH (B)
+○
+HAB = Merge CH’s of two halves 
+■
+Find upper tangent, e.g., (ai, bj)
+■
+Find lower tangent, e.g., (ak bm)
+■
+Remove everything in between tangents and connect the 
+rest in time Θ(n)
+○
+return HAB
+Divide and Conquer: Merge Step: Finding tangents
+●
+The upper tangent:
+○
+A line that touches two convex hulls at their 
+uppermost points, without crossing either of them. 
+●
+The lower tangent
+○
+A line that touches two convex hulls at their 
+lowermost points without crossing them
+Finding Tangents: observation
+●
+Assume: 
+○
+a1 maximizes x within CH(A) (a1,a2 ,...,ap). 
+○
+b1 minimizes x within CH(B) (b1, b2,...,bq)
+○
+L is the vertical line separating A and B. 
+○
+y(i, j): y-coordinate of intersection between L and segment (ai, bj ).
+●
+Claim: (ai, bj ) is upper tangent iff it maximizes y(i, j).
+○
+If y(i, j) is not maximum, there will be points on both sides of (ai, bj ) and it cannot be an upper 
+tangent.
+Finding Tangents: observation
+●
+a1: point with maximum x-coordinates on 
+the left
+●
+b1: point with minimum x-coordinates on the 
+right
+●
+y(i, j): intersection of line L and aibj
+●
+If aibj is the upper tangent y(i, j) is the 
+mximum
+●
+If aibj is the lower tangent y(i, j) is the 
+minimum
+Finding Tangents: Obvious algorithm
+Obvious algorithm looks at all (ai, bj) pairs and finds i and j that maximizes y(i,j) 
+Runtime: 
+Finding Tangents: Efficient Algorithm: O(n)
+Can upper tangent be obtained by connecting highest a point and highest b 
+point?
+Finding Tangents: Example: Finding upper tangent
+Finding Tangents: Example: Finding upper tangent
+Finding Tangents: Example: Finding upper tangent
+Finding Tangents: Example: Finding upper tangent
+Finding Tangents: Example: Finding lower tangent
+Finding Tangents: Efficient algorithm
+i=1
+j=1 
+while ( y(i, j+1) > y(i, j) or y(i−1, j) > y(i, j)) 
+if (y(i, j+1) > y(i, j)) 
+j = j + 1 (mod q) //move clockwise 
+else 
+i = i − 1 (mod p) //move anti-clockwise 
+return (ai, bj ) as upper tangent 
+Similarly for lower tangent.
+Why the algorithm works?
+●
+We have a convex hull on the left
+●
+We have a convex hull on the right
+●
+We start with a1 and b1
+●
+We are moving upward in both directions because we are moving clockwise 
+from b1 and counter-clockwise from a1
+●
+If a1bj is such that moving from either ai or bj decrease yij, there are no points 
+above the aibj line
